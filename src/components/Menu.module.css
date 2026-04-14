@@ -1,0 +1,97 @@
+.menu {
+  background: var(--dark-2);
+  padding: 8rem 4rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+}
+.card img { transition: transform 0.8s ease; }
+.card:hover img { transform: scale(1.08); }
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13,12,10,0.9) 0%,
+    rgba(13,12,10,0.2) 50%,
+    transparent 100%
+  );
+  transition: background var(--transition);
+}
+.card:hover .cardOverlay {
+  background: linear-gradient(
+    to top,
+    rgba(13,12,10,0.95) 0%,
+    rgba(13,12,10,0.4) 60%,
+    rgba(13,12,10,0.1) 100%
+  );
+}
+
+.cardContent {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 2rem;
+}
+.cardCategory {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.cardName {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.cardDesc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition);
+  margin-bottom: 1rem;
+}
+.card:hover .cardDesc {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cardPrice {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--gold-light);
+}
+
+.cta {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+@media (max-width: 768px) {
+  .menu { padding: 5rem 1.5rem; }
+  .grid { grid-template-columns: 1fr; max-width: 400px; }
+  .card { aspect-ratio: 4/3; }
+  .cardDesc { opacity: 1; transform: translateY(0); }
+}

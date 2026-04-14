@@ -1,0 +1,137 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+}
+.bg img { object-position: center 30%; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(13,12,10,0.82) 0%,
+    rgba(13,12,10,0.55) 50%,
+    rgba(13,12,10,0.35) 100%
+  );
+}
+.overlayBottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 30%;
+  background: linear-gradient(to top, var(--dark), transparent);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 0 4rem;
+  max-width: 800px;
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.tagline::before {
+  content: '';
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+.tagline span {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  color: var(--cream);
+}
+.title em {
+  font-style: italic;
+  color: var(--gold-light);
+  display: block;
+}
+
+.desc {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-light);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ghost {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color var(--transition);
+}
+.ghost svg {
+  width: 18px; height: 18px;
+  transition: transform var(--transition);
+}
+.ghost:hover { color: var(--gold-light); }
+.ghost:hover svg { transform: translateX(4px); }
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 2.5rem; right: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+}
+.scrollIndicator span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  writing-mode: vertical-rl;
+}
+.scrollLine {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50%       { opacity: 0.4; transform: scaleY(0.6); }
+}
+
+@media (max-width: 768px) {
+  .content { padding: 0 1.5rem; }
+  .scrollIndicator { display: none; }
+}
